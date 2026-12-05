@@ -10,6 +10,7 @@ from typing import List
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
+from .pq_sign import pq_sign, pq_verify
 
 
 @dataclass(frozen=True)
@@ -26,14 +27,14 @@ class AuditLog:
 
     def record(self, actor: str, action: str, patient_id: str) -> AuditEntry:
         body = json.dumps({"actor": actor, "action": action, "patient": patient_id, "at": time.time()}, sort_keys=True).encode()
-        entry = AuditEntry(body=body, signature=self._key.sign(body, ec.ECDSA(hashes.SHA256())))
+        entry = AuditEntry(body=body, signature=pq_sign(self._key, body, ec.ECDSA(hashes.SHA256())))
         self.entries.append(entry)
         return entry
 
     def verify(self) -> bool:
         for entry in self.entries:
             try:
-                self.public_key.verify(entry.signature, entry.body, ec.ECDSA(hashes.SHA256()))
+                pq_verify(self.public_key, entry.signature, entry.body, ec.ECDSA(hashes.SHA256()))
             except InvalidSignature:
                 return False
         return True
