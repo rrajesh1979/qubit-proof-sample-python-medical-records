@@ -1,0 +1,51 @@
+README.md
+  s_a874f57d39e6fd::t_2f5faaf8a45ad0 1-19
+medrecords/__init__.py
+  s_a874f57d39e6fd::t_23947561ed5a5d 1
+medrecords/audit.py
+  s_a874f57d39e6fd::t_5b08edf93677c2 1-39
+medrecords/exports.py
+  s_a874f57d39e6fd::t_3a4d05f376c39d 1-35
+medrecords/keystore.py
+  s_a874f57d39e6fd::t_b8f5c6353c11c8 1-31
+medrecords/legacy_import.py
+  s_a874f57d39e6fd::t_d4306924064dcf 1-11
+medrecords/tls.py
+  s_a874f57d39e6fd::t_d52c4752ea81bf 1-10
+medrecords/vault.py
+  s_a874f57d39e6fd::t_ff968af6dd9465 1-48
+pyproject.toml
+  s_a874f57d39e6fd::t_3df76eff867299 1-11
+requirements-dev.txt
+  s_a874f57d39e6fd::t_7b8f4864985251 1-2
+requirements.txt
+  s_a874f57d39e6fd::t_209509771c31d1 1
+tests/conftest.py
+  s_a874f57d39e6fd::t_32da1c732f4e17 1-53
+tests/test_audit.py
+  s_a874f57d39e6fd::t_b2e500da9db201 1-17
+tests/test_exports.py
+  s_a874f57d39e6fd::t_162626fc90f29b 1-23
+tests/test_legacy_import.py
+  s_a874f57d39e6fd::t_31eea611737f99 1-10
+tests/test_tls.py
+  s_a874f57d39e6fd::t_7ad22755f0e967 1-41
+tests/test_vault.py
+  s_a874f57d39e6fd::t_b500c28ce7484f 1-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c7d7ef0fc75c70052e3719048e5b206e9b723e52",
+  "prompts": {},
+  "sessions": {
+    "s_a874f57d39e6fd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a575a6eb-394f-43e4-96d9-c56b6149f0c7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "rrajesh1979 <rrajesh1979@gmail.com>"
+    }
+  }
+}
