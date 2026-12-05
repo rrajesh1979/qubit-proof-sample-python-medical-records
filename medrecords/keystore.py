@@ -6,6 +6,7 @@ from typing import Optional
 
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding
+from .pq_key_wrap import pq_decrypt, pq_encrypt
 
 _OAEP = padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None)
 
@@ -18,10 +19,10 @@ class KeyStore:
         self._public_key = self._private_key.public_key()
 
     def wrap(self, data_key: bytes) -> bytes:
-        return self._public_key.encrypt(data_key, _OAEP)
+        return pq_encrypt(self._public_key, data_key, _OAEP)
 
     def unwrap(self, wrapped: bytes) -> bytes:
-        return self._private_key.decrypt(
+        return pq_decrypt(self._private_key,
             wrapped,
             padding.OAEP(
                 mgf=padding.MGF1(algorithm=hashes.SHA256()),
